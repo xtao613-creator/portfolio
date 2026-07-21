@@ -140,8 +140,21 @@
         .btn-secondary { background: #e8e8ed; color: #333 !important; }
         .btn-secondary:hover { background: #d1d1d6; }
 
-        .pdf-body { width: 100%; height: 560px; border: none; display: block; border-top: 1px solid var(--border); }
-        .pdf-body embed { width: 100%; height: 100%; border: none; }
+        .pdf-body { width: 100%; border: none; border-top: 1px solid var(--border); }
+        .pdf-body .pdf-placeholder {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 48px 20px; background: #fafafa; gap: 16px;
+        }
+        .pdf-body .pdf-placeholder .big-icon { font-size: 48px; opacity: 0.5; }
+        .pdf-body .pdf-placeholder p { color: #888; font-size: 14px; }
+        .pdf-body .pdf-placeholder .btn-view {
+            padding: 10px 28px; background: var(--accent); color: #fff;
+            border: none; border-radius: 10px; font-size: 15px; font-weight: 500;
+            cursor: pointer; text-decoration: none; transition: background 0.2s;
+            font-family: inherit;
+        }
+        .pdf-body .pdf-placeholder .btn-view:hover { background: #0062cc; }
+        .pdf-body iframe { width: 100%; height: 560px; border: none; display: block; }
 
         /* ===== 原型展区 ===== */
         .section-label {
@@ -366,7 +379,11 @@
                 </div>
             </div>
             <div class="pdf-body">
-                <embed src="助听器app/听益加助听器用户端软件需求文档1.1.1.pdf#toolbar=1" type="application/pdf">
+                <div class="pdf-placeholder">
+                    <div class="big-icon">📄</div>
+                    <p>点击下方按钮在线查看 PDF 需求文档</p>
+                    <a class="btn-view" href="助听器app/听益加助听器用户端软件需求文档1.1.1.pdf" target="_blank">📖 在线查看需求文档</a>
+                </div>
             </div>
         </div>
 
@@ -462,13 +479,7 @@ var currentIdx = 0;
 // 工具函数
 // ================================================================
 function encodePath(name) {
-    var result = '';
-    for (var i = 0; i < name.length; i++) {
-        var ch = name[i];
-        if (/[a-zA-Z0-9._\- \/]/.test(ch)) result += ch;
-        else result += encodeURIComponent(ch);
-    }
-    return result;
+    return name;
 }
 
 // ================================================================
